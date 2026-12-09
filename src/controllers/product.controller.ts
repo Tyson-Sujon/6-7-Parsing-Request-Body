@@ -47,6 +47,15 @@ const productController = (req:IncomingMessage,res:ServerResponse)=>{
         data: product,
    }),
     );
+  } else if(method === "POST" && url === "/products") {
+    // "abcd" => "a", "b", "c", "d" => "abc"
+    const body = ; 
+     res.writeHead(201,{"content-type" : "application/json"}); //201 is created CURD number
+    res.end(JSON.stringify({
+        message:"product retrive succesfully",
+        // data: product,
+   }),
+    );
   }
 };
 export default productController;
