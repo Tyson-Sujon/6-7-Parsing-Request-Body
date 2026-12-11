@@ -1,9 +1,9 @@
 import type { IncomingMessage } from "http";
 
-export const bodyParse = (req: IncomingMessage) :promise<any>=>{
+export const bodyParser = (req: IncomingMessage) : Promise <any> => {
     //new promise akta  class
     let body = "";
-    return new promise((resolve, reject) => {
+    return new Promise((resolve, reject) => {
         req.on("data", (chunk) => {
             body += chunk;
     });
@@ -12,7 +12,7 @@ export const bodyParse = (req: IncomingMessage) :promise<any>=>{
             resolve (body);
          } catch (error) {
             reject (error);
-            11:20
+           
 
          }
     });
