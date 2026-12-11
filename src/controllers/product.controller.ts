@@ -3,8 +3,9 @@
 import { IncomingMessage, ServerResponse } from 'http';
 import { productService } from '../service/product.service';
 import type { Iproduct } from '../types/product';
+import { bodyParser } from '../utils/parseBody';
 
-const productController = (req:IncomingMessage,res:ServerResponse)=>{
+const productController = async(req:IncomingMessage,res:ServerResponse)=>{
  
    // /product -> GET, POST, PUT
     const url = req.url
@@ -13,7 +14,7 @@ const productController = (req:IncomingMessage,res:ServerResponse)=>{
     const urlParams = url?.split('/');
     // ["", "products", "1"]
     const id = urlParams && urlParams[1] === "products" ? Number(urlParams[2]): null;
-    console.log(id);
+    // console.log(id);
     
 //get all product
     if (url === '/products' && method ==='GET') {
@@ -49,7 +50,10 @@ const productController = (req:IncomingMessage,res:ServerResponse)=>{
     );
   } else if(method === "POST" && url === "/products") {
     // "abcd" => "a", "b", "c", "d" => "abc"
-    const body = ; 
+    const body = await bodyParser(req);
+    console.log(body);
+    
+
      res.writeHead(201,{"content-type" : "application/json"}); //201 is created CURD number
     res.end(JSON.stringify({
         message:"product retrive succesfully",
